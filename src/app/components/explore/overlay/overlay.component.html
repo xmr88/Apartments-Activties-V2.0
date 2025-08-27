@@ -1,0 +1,137 @@
+<div class="overlay">
+    <button class="close-button" (click)="closeOverlay()">✕</button>
+    <div class="overlay-content">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-3xl font-bold mb-2" style="color:white; text-align: center;">{{ title }}</h1>
+        </div>
+
+      <div class="container mx-auto mt-4 p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4" id="gallery">
+            <ng-container *ngFor="let img of gallery; let i = index">
+          
+              <!-- Първо изображение – голямо -->
+              <div *ngIf="i === 0" class="lg:col-span-6 h-64 sm:h-96 w-full overflow-hidden rounded-lg">
+                <img
+                  [src]="img"
+                  (click)="openModal(img)"
+                  alt="View {{ i + 1 }}"
+                  class="w-full h-full object-cover object-center cursor-pointer block max-w-full"
+                />
+              </div>
+          
+              <!-- Второ и трето – среден размер -->
+              <div *ngIf="i === 1 || i === 2" class="lg:col-span-3 h-64 sm:h-96 w-full overflow-hidden rounded-lg">
+                <img
+                  [src]="img"
+                  (click)="openModal(img)"
+                  alt="View {{ i + 1 }}"
+                  class="w-full h-full object-cover object-center cursor-pointer block max-w-full"
+                />
+              </div>
+          
+              <!-- Останалите – по-малки -->
+              <div *ngIf="i > 2" class="col-span-6 md:col-span-2 h-48 w-full overflow-hidden rounded-lg">
+                <img
+                  [src]="img"
+                  (click)="openModal(img)"
+                  alt="View {{ i + 1 }}"
+                  class="w-full h-full object-cover object-center cursor-pointer block max-w-full"
+                />
+              </div>
+          
+            </ng-container>
+          </div>
+          
+          
+          
+           
+            <div class="overlay hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center">
+                <button class="prev-button absolute left-0 text-white text-4xl">«</button>
+                <img class="overlay-content" src="" alt="Full Screen View">
+                <button class="next-button absolute right-0 text-white text-4xl">»</button>
+                <button class="close-button absolute top-0 right-0 text-white text-4xl m-4">×</button>
+            </div>
+    
+            <!-- Room Information Section -->
+            <div class="mt-8 px-4" id="amenities">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: white;">Удобства</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+                        <!-- Individual Amenity Items -->
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-wifi text-lg text-black"></i>
+                        <span class="ml-2">Безплатен WiFi</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-coffee text-lg text-black"></i>
+                        <span class="ml-2">Кафе машина</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-tv text-lg text-black"></i>
+                        <span class="ml-2">Телевизор</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-parking text-lg text-black"></i>
+                        <span class="ml-2">Безплатен Паркинг</span>
+                    </div>
+    
+                    <div id="fireplaceInfo" class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black" style="display: flex;">
+                        <i class="fas fa-fire text-lg text-black"></i>
+                        <span class="ml-2">Камина</span>
+                    </div>
+    
+                    <div id="kitchenInfo" class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black" style="display: flex;">
+                        <i class="fas fa-utensils text-lg text-black"></i>
+                        <span class="ml-2">Кухня</span>
+                    </div>
+    
+                    <!-- Balcony Element Initially Hidden -->
+                    <div id="balconyInfo" class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black" style="display: none;">
+                        <i class="fas fa-tree text-lg text-black"></i>
+                        <span class="ml-2">Балкон</span>
+                    </div>
+                    
+                    <!-- Second Row elements -->
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-mountain text-black"></i>
+                        <span class="ml-2">Гледка към планината</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-paw text-black"></i>
+                        <span class="ml-2">Разрешени любимци</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-thermometer-half text-black"></i>
+                        <span class="ml-2">Отопление</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-skiing text-black"></i>
+                        <span class="ml-2">500м от пистите</span>
+                    </div>
+    
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-utensils text-black"></i>
+                        <span class="ml-2">900м от ресторанти</span>
+                    </div>
+
+                    <div class="flex items-center justify-center border p-4 rounded-lg bg-white shadow text-black">
+                        <i class="fas fa-baby-carriage text-black"></i>
+                        <span class="ml-2">Бебешка кошара</span>
+                    </div>
+                    
+                </div>
+            </div>
+    
+            <!-- Optional descriptive text -->
+            <p class="py-5 mt-4 text-gray-600" style="text-align: center; color:white;">
+                {{description}}
+            </p>
+        </div>
+    </div>
+</div>
+  

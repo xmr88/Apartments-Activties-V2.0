@@ -1,0 +1,179 @@
+<section id="explore" class="explore">
+  <div class="container">
+    <div class="section-header">
+      <h2>Наличните ни апартаменти и студия</h2>
+      <p>Разгледайте и изберете вашият почивен Апартамент или Студио</p>
+    </div>
+
+    <app-overlay
+    *ngIf="isOverlayVisible"
+    [title]="selectedItemTitle"
+    [description]="selectedItemDescription"
+    [gallery]="apartmentGallery"
+      (close)="hideOverlay()">
+    </app-overlay>
+  
+
+    <div class="explore-content">
+      <div class="row">
+
+        <!-- Апартамент А2 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/a2.jpg" alt="Апартамент А2" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[3])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Апартамент А2</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">90лв - 250лв / нощувка</span></p>
+              <p>Комфортен и стилен двустаен апартамент, идеален за семейства. Уютна всекидневна, кухня и спалня.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Апартамент А14б -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/a14b.JPG" alt="Апартамент А14б" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[4])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Апартамент А14б</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">100лв - 270лв / нощувка</span></p>
+              <p>Модерен апартамент с панорамна гледка и уютен интериор. Идеален за романтична почивка.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Апартамент Б31 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/b31.JPG" alt="Апартамент Б31" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[5])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Апартамент Б31</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">110лв - 280лв / нощувка</span></p>
+              <p>Просторен апартамент с две спални, модерна кухня и балкон с красива гледка към планината.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Студио A18 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/a18.JPEG" alt="Студио А18" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[1])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Студио А18</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">70лв - 180лв / нощувка</span></p>
+              <p>Уютно студио с всичко необходимо за комфортен престой. Подходящо за двама.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Студио A25 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/a25.JPEG" alt="Студио А25" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[0])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Студио А25</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">75лв - 190лв / нощувка</span></p>
+              <p>Модерно и светло студио, подходящо за кратък престой или бизнес пътувания.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Студио Б22 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="single-explore-item">
+            <div class="single-explore-img">
+              <img class="image_explore" src="assets/images/explore/b22.jpg" alt="Студио Б22" />
+              <div class="single-explore-img-info">
+                <div class="single-explore-image-icon-box">
+                  <ul>
+                    <li>
+                      <div class="single-explore-image-icon" (click)="showOverlayFromApartment(apartments[2])">
+                        <i class="fa fa-arrows-alt"></i>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="single-explore-txt bg-theme-1">
+              <h2><a href="#">Студио Б22</a></h2>
+              <p class="explore-rating-price">Цени от <span class="explore-price">65лв - 160лв / нощувка</span></p>
+              <p>Малко и уютно студио с удобства за самостоятелен престой. Подходящо за 1-2 човека.</p>
+              <button class="close-btn" onclick="window.location.href='#'">Запитване</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

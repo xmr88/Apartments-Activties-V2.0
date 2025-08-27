@@ -1,0 +1,46 @@
+<section id="contact" class="reservation-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">Резервирай своя престой при нас</h2>
+      <p class="section-subtitle">Попълни формата по-долу, за да направиш запитване за апартамент или студио.</p>
+    </div>
+
+    <form class="reservation-form" (ngSubmit)="sendEmail()">
+      <div class="form-row">
+        <input type="text" placeholder="Име и фамилия" [(ngModel)]="formData.fullName" name="fullName" required>
+        <input type="email" placeholder="Имейл адрес" [(ngModel)]="formData.email" name="email" required>
+      </div>
+    
+      <div class="form-row">
+        <input type="tel" placeholder="Телефонен номер" [(ngModel)]="formData.phone" name="phone" required>
+        <select [(ngModel)]="formData.apartment" name="apartment" required>
+          <option disabled selected value="">Избери апартамент или студио</option>
+          <option>А2 Апартамент</option>
+          <option>А14Б Апартамент</option>
+          <option>Б31 Апартамент</option>
+          <option>А18 Студио</option>
+          <option>А25 Студио</option>
+          <option>Б22 Студио</option>
+        </select>
+      </div>
+    
+      <div class="form-row">
+        <input type="date" [(ngModel)]="formData.arrivalDate" name="arrivalDate" [min]="today" required>
+        <input type="date" [(ngModel)]="formData.departureDate" name="departureDate" [min]="formData.arrivalDate || today" required>
+                
+      </div>
+    
+      <div class="form-row">
+        <input type="number" placeholder="Брой възрастни" [(ngModel)]="formData.adults" name="adults" min="1" required>
+        <input type="number" placeholder="Брой деца" [(ngModel)]="formData.children" name="children" min="0" required>
+      </div>
+    
+      <textarea rows="4" placeholder="Допълнително съобщение" [(ngModel)]="formData.message" name="message"></textarea>
+    
+      <div class="text-center">
+        <button type="submit" class="submit-btn">Изпрати Запитване</button>
+      </div>
+    </form>
+    
+  </div>
+</section>

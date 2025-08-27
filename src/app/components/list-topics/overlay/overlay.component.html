@@ -1,0 +1,57 @@
+<div class="overlay">
+    <button class="close-button" (click)="closeOverlay()">✕</button>
+    <div class="overlay-content">
+  
+        <div class="destination-container" *ngIf="title === 'Destinations' && destinations.length > 0">
+            <!-- Left Sidebar with Destination List -->
+            <div class="destination-list">
+              <ul>
+                <li *ngFor="let dest of destinations; let i = index"
+                    (click)="selectDestination(i)"
+                    [class.active]="i === selectedIndex">
+                  {{ dest.name }}
+                </li>
+              </ul>
+            </div>
+          
+            <!-- Main Image and Info Section -->
+            <div class="main-display">
+              <div class="image-wrapper">
+                <button class="arrow left" (click)="prevDestination()">&#8592;</button>
+          
+                <div class="image-fade">
+                  <img
+                    [src]="destinations[selectedIndex].image"
+                    alt="Destination image"
+                    class="fade-img"
+                    [attr.data-index]="selectedIndex" />
+                </div>
+          
+                <button class="arrow right" (click)="nextDestination()">&#8594;</button>
+              </div>
+          
+              <div class="info">
+                <h2 style="color: #ffffff; ">{{ destinations[selectedIndex].name }}</h2>
+                <p style="color: #ffffff; ">{{ destinations[selectedIndex].description }}</p>
+                <p>
+                    <strong style="color: #ffffff; ">Location: </strong>
+                    <a [href]="destinations[selectedIndex].location"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="color: #ffffff; text-decoration: underline;">
+                       Местоположение и Маршрут
+                    </a>
+                  </p>
+                  
+              </div>
+            </div>
+          </div>
+          
+          <!-- Optional: fallback if title is 'Destinations' but no entries -->
+          <div *ngIf="title === 'Destinations' && destinations.length === 0" class="no-destinations">
+            <p style="color:white; text-align:center;">No destinations available.</p>
+          </div>
+          
+    </div>
+  </div>
+  

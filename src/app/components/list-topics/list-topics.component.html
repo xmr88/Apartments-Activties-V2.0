@@ -1,0 +1,65 @@
+<section id="list-topics" class="list-topics">
+  
+  <app-overlay
+  *ngIf="isOverlayOpen"
+  [title]="selectedTitle"
+  [description]="selectedDescription"
+  [restaurants]="restaurants"
+  [destinations]="destinations"
+  (close)="handleOverlayClose()"
+></app-overlay>
+
+    <div class="container">
+      <div class="list-topics-content">
+        <ul>
+          <li>
+            <div (click)="openOverlay('Restaurants')" class="single-list-topics-content" >
+              <div class="single-list-topics-icon">
+                <i class="flaticon-restaurant"></i>
+              </div>
+              <p>Къде да хапнете</p>
+              <h2>Ресторанти</h2>
+            </div>
+          </li>
+          <li>
+            <div (click)="openOverlay('Destinations')" class="single-list-topics-content">
+              <div class="single-list-topics-icon">
+                <i class="flaticon-travel"></i>
+              </div>
+              <p>Планински разходки</p>
+              <h2>Преходи</h2>
+            </div>
+          </li>
+          <li>
+            <div (click)="openOverlay('Hotels')" class="single-list-topics-content">
+              <div class="single-list-topics-icon">
+                <i class="flaticon-building"></i>
+              </div>
+              <p>Интересни места в района</p>
+              <h2>Забележителности</h2>
+            </div>
+          </li>
+          <li>
+            <div (click)="openOverlay('Health care')" class="single-list-topics-content">
+              <div class="single-list-topics-icon">
+                <i class="flaticon-pills"></i>
+              </div>
+              <p>Здравни услуги наблизо</p>
+              <h2>Аптеки и болници</h2>
+            </div>
+          </li>
+          <li>
+            <div (click)="openOverlay('Restaurants')" class="single-list-topics-content">
+              <div class="single-list-topics-icon">
+                <i class="flaticon-transport"></i>
+              </div>
+              <p>Автосервизи и помощ на пътя</p>
+              <h2>Сервизи</h2>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  
+  </section>
+  
